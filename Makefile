@@ -25,7 +25,7 @@ import_prod_data: run
 	  LEFT=$$(df . -k --output=avail |tail -n 1); \
 	  NEEDED=$$(($$NEEDED/1048576 * 2)); \
 	  LEFT=$$(($$LEFT/1024)); \
-	  if [[ $$LEFT -lt $$NEEDED ]]; then >&2 echo "NOT ENOUGH SPACE LEFT ON DEVICE: $$NEEDED MB > $$LEFT MB"; exit 1; fi
+	  if [ "$$LEFT" -lt "$$NEEDED" ]; then >&2 echo "NOT ENOUGH SPACE LEFT ON DEVICE: $$NEEDED MB > $$LEFT MB"; exit 1; fi
 	wget --no-verbose https://static.openfoodfacts.org/data/openfoodfacts-mongodbdump.gz -P ./import
 	wget --no-verbose https://static.openfoodfacts.org/data/gz-sha256sum -P ./import
 	cd ./import && sha256sum --check gz-sha256sum
